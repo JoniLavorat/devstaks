@@ -18,6 +18,7 @@ Uma agenda digital simples e colorida para organizar tarefas, compromissos e lem
 - Ativar ou desativar o som dos lembretes.
 - Usar a interface em tema claro ou escuro, conforme a preferência do dispositivo.
 - Ver os tons de destaque e as ondas do fundo mudarem suavemente entre várias cores.
+- Acessar uma demonstração estática no GitHub Pages, com tarefas guardadas no navegador.
 
 ## 🧰 Tecnologias
 
@@ -45,6 +46,12 @@ php -S 127.0.0.1:8080
 Abra [http://127.0.0.1:8080](http://127.0.0.1:8080) no navegador.
 
 O SQLite cria o arquivo `devtasks.sqlite` na pasta principal na primeira execução. As tabelas e colunas necessárias são preparadas automaticamente.
+
+## 🌐 Demonstração no GitHub Pages
+
+O GitHub Pages publica a versão estática que fica em `docs/`. Ela permite criar, editar, concluir, favoritar e excluir tarefas, mas guarda esses dados no armazenamento local do navegador. Os dados não são sincronizados entre dispositivos nem ligados ao SQLite da versão PHP.
+
+Nas configurações do repositório, selecione **GitHub Actions** como fonte de publicação do Pages. O workflow `.github/workflows/pages.yml` publica automaticamente a pasta `docs/` a cada alteração nessa pasta.
 
 ## 🗂️ Estrutura
 

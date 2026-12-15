@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#11121e">
+    <meta name="description" content="DevTasks: organize tarefas e compromissos em uma agenda digital colorida.">
+    <title>DevTasks — Agenda Rocket</title>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="topbar">
+            <a class="brand" href="#" aria-label="DevTasks início">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>DevTasks</span>
+            </a>
+            <p class="local-note"><span class="status-dot"></span> Seus dados ficam neste navegador</p>
+        </header>
+
+        <main class="app">
+            <section class="hero" aria-labelledby="page-title">
+                <div class="hero-copy">
+                    <p class="eyebrow">SUA AGENDA DIGITAL</p>
+                    <h1 id="page-title">Organize o agora.<br><span>Descomplique depois.</span></h1>
+                    <p class="hero-description">Um lugar leve e colorido para acompanhar suas tarefas e compromissos.</p>
+                </div>
+                <div class="hero-art" aria-hidden="true">
+                    <span class="orbit orbit-one"></span>
+                    <span class="orbit orbit-two"></span>
+                    <span class="rocket">🚀</span>
+                    <span class="spark spark-one">✦</span>
+                    <span class="spark spark-two">✧</span>
+                </div>
+            </section>
+
+            <section class="workspace" aria-label="Gerenciador de tarefas">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">SEU ESPAÇO</p>
+                        <h2>Minhas tarefas</h2>
+                    </div>
+                    <button class="primary-button" id="new-task" type="button"><span aria-hidden="true">＋</span> Nova tarefa</button>
+                </div>
+
+                <div class="notice" role="note">
+                    <span aria-hidden="true">💡</span>
+                    <p>Esta é a versão de demonstração para GitHub Pages. As tarefas são salvas apenas neste navegador.</p>
+                </div>
+
+                <div class="toolbar">
+                    <nav class="tabs" aria-label="Visualizações">
+                        <button class="tab is-active" type="button" data-view="tasks" aria-current="page">Todas</button>
+                        <button class="tab" type="button" data-view="agenda">Agenda</button>
+                        <button class="tab" type="button" data-view="favorites">Favoritas</button>
+                        <button class="tab" type="button" data-view="calendar">Por data</button>
+                    </nav>
+                    <label class="search-box">
+                        <span class="sr-only">Buscar tarefas</span>
+                        <span aria-hidden="true">⌕</span>
+                        <input id="search" type="search" placeholder="Buscar tarefa..." autocomplete="off">
+                    </label>
+                </div>
+
+                <div id="storage-error" class="storage-error" role="alert" hidden>
+                    Não foi possível acessar o armazenamento deste navegador. Confira as permissões e tente novamente.
+                </div>
+
+                <div id="task-form-wrap" class="form-card" hidden>
+                    <div class="form-heading">
+                        <div>
+                            <p class="eyebrow">NOVA IDEIA, NOVO PLANO</p>
+                            <h3 id="form-title">Adicionar tarefa</h3>
+                        </div>
+                        <button class="icon-button" id="close-form" type="button" aria-label="Fechar formulário">×</button>
+                    </div>
+                    <form id="task-form">
+                        <input id="task-id" type="hidden">
+                        <label class="field field-wide">O que você precisa fazer?
+                            <input id="task-description" name="description" type="text" maxlength="120" placeholder="Ex.: estudar para a prova" required>
+                        </label>
+                        <label class="field">Data
+                            <input id="task-date" name="date" type="date">
+                        </label>
+                        <label class="field">Horário
+                            <input id="task-time" name="time" type="time">
+                        </label>
+                        <label class="field">Local
+                            <input id="task-place" name="place" type="text" maxlength="80" placeholder="Opcional">
+                        </label>
+                        <label class="field">Pessoa
+                            <input id="task-person" name="person" type="text" maxlength="80" placeholder="Opcional">
+                        </label>
+                        <label class="field field-wide">Anotações
+                            <textarea id="task-details" name="details" maxlength="500" rows="3" placeholder="Mais detalhes (opcional)"></textarea>
+                        </label>
+                        <div class="form-actions field-wide">
+                            <button class="secondary-button" id="cancel-form" type="button">Cancelar</button>
+                            <button class="primary-button" type="submit">Salvar tarefa</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="calendar-picker" class="calendar-picker" hidden>
+                    <label for="calendar-month">Escolha um mês</label>
+                    <input id="calendar-month" type="month">
+                </div>
+
+                <div id="task-list" class="task-list" aria-live="polite"></div>
+            </section>
+
+            <footer class="footer">
+                <span>Feito para deixar sua rotina mais leve.</span>
+                <a href="https://github.com/JoniLavorat/devstaks" target="_blank" rel="noopener noreferrer">Ver projeto no GitHub <span aria-hidden="true">↗</span></a>
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
