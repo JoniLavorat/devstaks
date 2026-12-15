@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# SQLite local
+devtasks.sqlite
+*.sqlite
+*.sqlite3
+
+# Environment files
+.env
+.env.*
+!.env.example
