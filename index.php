@@ -117,10 +117,20 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
 <main class="container">
 
-    <div id="relogio"></div>
-    <button type="button" id="ativar-som" class="btn-som">
-    🔕 Som desativado
-</button>
+    <div class="topbar-clock" aria-label="Hora atual e controle dos lembretes">
+        <div id="relogio" aria-label="Hora atual"></div>
+        <button
+            type="button"
+            id="ativar-som"
+            class="btn-som"
+            aria-label="Ativar som dos lembretes"
+            aria-pressed="false"
+            title="Ativar som dos lembretes"
+        >
+            <svg class="sound-icon sound-icon-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-9v2.1a7 7 0 0 1 0 13.8V21a9 9 0 0 0 0-18Z"/></svg>
+            <svg class="sound-icon sound-icon-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.6 3 2.4 2.4 1.4-1.4-2.4-2.4 2.4-2.4L19 6.8l-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4Z"/></svg>
+        </button>
+    </div>
 
     <button id="menu-toggle" type="button" aria-expanded="false">
         ☰
@@ -154,6 +164,8 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 
             <?php
             $horarioCompromisso = null;
+            $inicioLembrete = null;
+            $minutosLembrete = (int)($tarefa['lembrete'] ?? 30);
 
             if (!empty($tarefa['data']) && !empty($tarefa['horario'])) {
                 $horarioCompromisso = DateTime::createFromFormat(
@@ -163,11 +175,11 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
                 );
             }
 
-            if ($horarioCompromisso) {
+            if ($horarioCompromisso && $minutosLembrete > 0) {
                 $inicioLembrete = clone $horarioCompromisso;
 
                 $inicioLembrete->modify(
-                    '-' . (int)($tarefa['lembrete'] ?? 30) . ' minutes'
+                    '-' . $minutosLembrete . ' minutes'
                 );
 
                 $agora = new DateTime(
@@ -192,29 +204,6 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
                         está próximo!
                     </p>
 
-                    <script>
-                    (() => {
-                        const chave = "lembrete-notificado-<?= (int)$tarefa['id'] ?>";
-
-                        const descricao = <?= json_encode(
-                            $tarefa['descricao'],
-                            JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP
-                        ) ?>;
-
-                        if (
-                            "Notification" in window &&
-                            Notification.permission === "granted" &&
-                            !sessionStorage.getItem(chave)
-                        ) {
-                            new Notification("Agenda Rocket 🚀", {
-                                body: "Seu compromisso " + descricao + " está próximo!"
-                            });
-
-                            sessionStorage.setItem(chave, "1");
-                        }
-                    })();
-                    </script>
-
                     <form method="POST">
                         <input
                             type="hidden"
@@ -232,7 +221,12 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
             }
             ?>
 
-            <li>
+            <li
+                data-tarefa-id="<?= (int)$tarefa['id'] ?>"
+                data-horario-lembrete="<?= $inicioLembrete ? $inicioLembrete->getTimestamp() : '' ?>"
+                data-horario-compromisso="<?= $horarioCompromisso ? $horarioCompromisso->getTimestamp() : '' ?>"
+                data-descricao="<?= htmlspecialchars($tarefa['descricao'], ENT_QUOTES, 'UTF-8') ?>"
+            >
 
                 <?php if (
                     isset($tarefa_em_edicao) &&
@@ -352,7 +346,7 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
         <header class="drawer-cabecalho">
 
             <div>
-                <span class="drawer-legenda">DEVTASKS / NOVO</span>
+                <span class="drawer-legenda">Nova Agenda</span>
                 <h2 id="drawer-titulo">Criar tarefa 🚀</h2>
             </div>
 
@@ -381,19 +375,13 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 <script src="assets/js/menu.js"></script>
 
 <script>
-// Atualização automática, sem fechar o Drawer enquanto estiver aberto.
-setInterval(() => {
-    if (!document.body.classList.contains('drawer-aberto')) {
-        window.location.reload();
-    }
-}, 30000);
-
-// Permissão para notificações.
 if (
     "Notification" in window &&
     Notification.permission === "default"
 ) {
-    Notification.requestPermission();
+    Notification.requestPermission().catch((erro) => {
+        console.warn("Não foi possível solicitar permissão para notificações.", erro);
+    });
 }
 </script>
 

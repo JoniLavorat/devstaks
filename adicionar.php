@@ -82,7 +82,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['adicionar'])) {
         $descricao_detalhada = trim($valores['descricao_detalhada']);
 
         // Lembrete permitido
-        $lembretesPermitidos = [10, 30, 60, 1440];
+        $lembretesPermitidos = [0, 10, 30, 60, 1440];
 
         $lembrete = (int)$valores['lembrete'];
 
@@ -197,6 +197,10 @@ $classeFormulario = $modoDrawer
     </label>
 
     <select name="lembrete" id="lembrete">
+
+        <option value="0" <?= $valores['lembrete'] == '0' ? 'selected' : '' ?>>
+            Sem lembrete
+        </option>
 
         <option value="10" <?= $valores['lembrete'] == '10' ? 'selected' : '' ?>>
             10 minutos antes

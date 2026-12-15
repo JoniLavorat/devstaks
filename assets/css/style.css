@@ -110,12 +110,21 @@ small { color: var(--muted); }
 /* =========================================
    TOPO: RELÓGIO E MENU
 ========================================= */
+.topbar-clock {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    min-height: 40px;
+    margin-bottom: 14px;
+}
+
 #relogio {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     min-height: 40px;
-    margin-bottom: 14px;
+    margin: 0;
     color: var(--muted);
     font-weight: 600;
     font-variant-numeric: tabular-nums;
@@ -808,14 +817,23 @@ body::after {
 /* Botão de ativação do sino */
 
 .btn-som {
-    display: block;
-    margin: 0 0 20px auto;
-    padding: 7px 12px;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    flex: none;
+    place-items: center;
+    margin: 0;
+    padding: 0;
     background-color: var(--surface-2);
     color: var(--accent-secondary);
     border: 1px solid var(--line);
-    border-radius: 7px;
-    font-size: 12px;
+    border-radius: 12px;
+}
+
+.btn-som[aria-pressed="true"] {
+    color: var(--on-accent);
+    background: linear-gradient(120deg, var(--accent), var(--accent-secondary));
+    border-color: transparent;
 }
 
 .btn-som:hover {
@@ -823,3 +841,8 @@ body::after {
     color: var(--text);
     border-color: var(--accent);
 }
+
+.sound-icon { width: 20px; height: 20px; fill: currentColor; }
+.sound-icon-on { display: none; }
+.btn-som[aria-pressed="true"] .sound-icon-on { display: block; }
+.btn-som[aria-pressed="true"] .sound-icon-off { display: none; }
