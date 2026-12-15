@@ -1,79 +1,71 @@
-# DevTasks
+# ✨ DevTasks
 
-Aplicação web para organizar tarefas e compromissos.
+Uma agenda digital simples e colorida para organizar tarefas, compromissos e lembretes. Feita com PHP e SQLite, sem dependências externas para instalar.
 
 <p align="center">
-  <img src="https://img.shields.io/badge/PHP-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP">
-  <img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
-  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
-  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
-  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/PHP-8+-777BB4?style=for-the-badge&logo=php&logoColor=white" alt="PHP 8 ou superior">
+  <img src="https://img.shields.io/badge/SQLite-banco%20local-7259E8?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite">
+  <img src="https://img.shields.io/badge/HTML-CSS-JavaScript-43B9C9?style=for-the-badge&logo=html5&logoColor=white" alt="HTML, CSS e JavaScript">
 </p>
 
-## 📋 Funcionalidades
+## 🚀 O que você pode fazer
 
-- Criar, editar, excluir e favoritar tarefas
-- Definir data, horário, local, pessoas, descrição e lembrete
-- Consultar tarefas na agenda e no calendário mensal
-- Ver os detalhes de cada tarefa
-- Cadastrar locais e pessoas favoritas
-- Receber lembretes enquanto a página estiver aberta
+- Criar, editar, excluir e favoritar tarefas.
+- Adicionar data, horário, local, pessoas, descrição e lembretes aos compromissos.
+- Visualizar compromissos em uma agenda ou calendário mensal.
+- Consultar detalhes e receber avisos de compromissos próximos.
+- Cadastrar locais e pessoas favoritos para reutilizá-los.
+- Ativar ou desativar o som dos lembretes.
+- Usar a interface em tema claro ou escuro, conforme a preferência do dispositivo.
 
-## 💻 Tecnologias
+## 🧰 Tecnologias
 
-- PHP 8
-- PDO
-- SQLite
+- PHP 8 ou superior
+- PDO com SQLite
 - HTML, CSS e JavaScript
 
-## Estrutura
+## 📦 Executar localmente
 
-```text
-devstaks/
-├── index.php
-├── agenda.php
-├── calendario.php
-├── detalhes.php
-├── adicionar.php
-├── editar.php
-├── excluir.php
-├── favoritos.php
-├── locais.php
-├── pessoas.php
-├── config/
-│   └── database.php
-├── assets/
-│   ├── css/
-│   └── js/
-└── README.md
-```
+### Requisitos
 
-## Como executar
+- PHP 8 ou superior
+- Extensões PHP `PDO` e `pdo_sqlite`
 
-Requisitos: PHP 8 ou superior com suporte a SQLite/PDO.
+### Iniciar
 
-Na pasta do projeto, execute:
+Clone o repositório, entre na pasta do projeto e inicie o servidor PHP integrado:
 
 ```bash
+git clone https://github.com/JoniLavorat/devstaks.git
+cd devstaks
 php -S 127.0.0.1:8080
 ```
 
-Depois acesse:
+Abra [http://127.0.0.1:8080](http://127.0.0.1:8080) no navegador.
+
+O SQLite cria o arquivo `devtasks.sqlite` na pasta principal na primeira execução. As tabelas e colunas necessárias são preparadas automaticamente.
+
+## 🗂️ Estrutura
 
 ```text
-http://127.0.0.1:8080
+devstaks/
+├── index.php             # Página inicial e lista de tarefas
+├── adicionar.php         # Cadastro de tarefas e compromissos
+├── agenda.php            # Visualização em agenda
+├── calendario.php        # Calendário mensal
+├── detalhes.php          # Detalhes do compromisso
+├── editar.php            # Edição de tarefas
+├── excluir.php           # Exclusão de tarefas
+├── favoritos.php         # Tarefas favoritas
+├── locais.php            # Locais favoritos
+├── pessoas.php           # Pessoas favoritas
+├── config/
+│   └── database.php      # Conexão e preparação do SQLite
+└── assets/
+    ├── css/style.css
+    └── js/menu.js
 ```
 
-O arquivo `devtasks.sqlite` é criado automaticamente em `config/database.php` quando o projeto inicia.
+## 👋 Autor
 
-## 🗄️ Banco de dados
-
-A aplicação usa SQLite. As tabelas necessárias são criadas automaticamente na primeira execução:
-
-- `tarefas`
-- `locais_favoritos`
-- `pessoas_favoritas`
-
-## 👤 Autor
-
-[@jonelavorat](https://github.com/jonelavorat)
+Desenvolvido por [Joni Lavorat](https://github.com/JoniLavorat).

@@ -118,6 +118,9 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 <main class="container">
 
     <div id="relogio"></div>
+    <button type="button" id="ativar-som" class="btn-som">
+    🔕 Som desativado
+</button>
 
     <button id="menu-toggle" type="button" aria-expanded="false">
         ☰
@@ -135,7 +138,7 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
     <h2> Sua agenda digital inteligente. </h2>
 
 
-    <p>___________________________________________________________________________________________________</P>
+    <hr class="section-divider" aria-hidden="true">
 
     <h3>Minhas tarefas</h3>
 
@@ -179,7 +182,11 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
                 ):
             ?>
 
-                    <p style="color: #ff5555;">
+                   <p
+    class="aviso-lembrete"
+    data-tarefa-id="<?= (int)$tarefa['id'] ?>"
+    style="color: #ff5555;"
+>
                         🔔 Atenção! Seu compromisso
                         <?= htmlspecialchars($tarefa['descricao'], ENT_QUOTES, 'UTF-8') ?>
                         está próximo!
@@ -390,5 +397,28 @@ if (
 }
 </script>
 
+
+
+
+
+
+
+<footer class="site-footer">
+    <p class="site-footer__credit">Desenvolvido e pensado por <strong>Joni Lavorat</strong></p>
+    <nav class="site-footer__links" aria-label="Redes sociais">
+        <a href="https://www.linkedin.com/in/walter-lavorat/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                <path d="M5.2 3.5a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2ZM3.4 9h3.6v11.6H3.4V9Zm5.8 0h3.4v1.6h.1c.5-.9 1.7-2 3.5-2 3.7 0 4.4 2.4 4.4 5.5v6.5H17v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1v5.9H9.2V9Z"/>
+            </svg>
+            <span>LinkedIn</span>
+        </a>
+        <a href="https://github.com/JoniLavorat" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+                <path d="M12 .9a11.1 11.1 0 0 0-3.5 21.6c.6.1.8-.2.8-.6v-2.1c-3.3.7-4-1.4-4-1.4-.5-1.3-1.3-1.6-1.3-1.6-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.8 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.5-2.7 5.5-5.3 5.8.4.4.8 1.1.8 2.1v3.1c0 .4.2.7.8.6A11.1 11.1 0 0 0 12 .9Z"/>
+            </svg>
+            <span>GitHub</span>
+        </a>
+    </nav>
+</footer>
 </body>
 </html>
