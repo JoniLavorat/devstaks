@@ -4,10 +4,18 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Instrument+Sans:wght@400..700&display=swap');
 
+@property --ciclo-cor {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 0deg;
+}
+
 /* =========================================
    TOKENS
 ========================================= */
 :root {
+    --ciclo-cor: 0deg;
+    animation: ciclo-tonalidades 32s linear infinite;
     color-scheme: dark light;
     --bg: #11121e;
     --surface: #191b2b;
@@ -15,10 +23,10 @@
     --line: #363951;
     --text: #f0efff;
     --muted: #a4a5c1;
-    --accent: #9b83ff;
-    --accent-secondary: #43d5e8;
+    --accent: hsl(calc(255deg + var(--ciclo-cor)) 100% 76%);
+    --accent-secondary: hsl(calc(190deg + var(--ciclo-cor)) 76% 58%);
     --on-accent: #17142a;
-    --accent-soft: rgba(155, 131, 255, .15);
+    --accent-soft: color-mix(in srgb, var(--accent) 15%, transparent);
     --amber: #ffb454;
     --amber-soft: rgba(255, 180, 84, .14);
     --danger: #ff6b6b;
@@ -39,10 +47,10 @@
         --line: #dedaf2;
         --text: #25213b;
         --muted: #686580;
-        --accent: #7259e8;
-        --accent-secondary: #218bb8;
+        --accent: hsl(calc(250deg + var(--ciclo-cor)) 76% 63%);
+        --accent-secondary: hsl(calc(195deg + var(--ciclo-cor)) 70% 43%);
         --on-accent: #ffffff;
-        --accent-soft: rgba(114, 89, 232, .12);
+        --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
         --amber: #b86a00;
         --amber-soft: rgba(184, 106, 0, .12);
         --danger: #d1383d;
@@ -691,23 +699,25 @@ body::after {
     background-repeat: repeat-x;
     background-position: left bottom;
     background-size: var(--onda-largura) 100%;
-    will-change: transform;
+    will-change: transform, filter;
 }
 
 body::before {
     height: 52vh;
     opacity: .32;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%2343d5e8'/%3E%3Cstop offset='.35' stop-color='%239b83ff'/%3E%3Cstop offset='.68' stop-color='%23ff68b8'/%3E%3Cstop offset='1' stop-color='%2343d5e8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0,200C267,80 533,80 800,200S1333,320 1600,200L1600,400L0,400Z'/%3E%3C/svg%3E");
-    animation: onda-esquerda 70s linear infinite;
+    animation: onda-esquerda 70s linear infinite, ciclo-ondas 32s linear infinite;
 }
 
 body::after {
     height: 36vh;
     opacity: .26;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop offset='0' stop-color='%23ff68b8'/%3E%3Cstop offset='.5' stop-color='%2343d5e8'/%3E%3Cstop offset='1' stop-color='%239b83ff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M0,240C267,330 533,330 800,240S1333,150 1600,240L1600,400L0,400Z'/%3E%3C/svg%3E");
-    animation: onda-direita 46s linear infinite;
+    animation: onda-direita 46s linear infinite, ciclo-ondas 32s linear infinite reverse;
 }
 
+@keyframes ciclo-tonalidades { to { --ciclo-cor: 1turn; } }
+@keyframes ciclo-ondas { to { filter: hue-rotate(360deg); } }
 @keyframes onda-esquerda { to { transform: translateX(calc(var(--onda-largura) * -1)); } }
 @keyframes onda-direita {
     from { transform: translateX(calc(var(--onda-largura) * -1)); }

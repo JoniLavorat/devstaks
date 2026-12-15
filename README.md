@@ -17,6 +17,7 @@ Uma agenda digital simples e colorida para organizar tarefas, compromissos e lem
 - Cadastrar locais e pessoas favoritos para reutilizá-los.
 - Ativar ou desativar o som dos lembretes.
 - Usar a interface em tema claro ou escuro, conforme a preferência do dispositivo.
+- Ver os tons de destaque e as ondas do fundo mudarem suavemente entre várias cores.
 
 ## 🧰 Tecnologias
 
