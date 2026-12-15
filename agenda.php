@@ -15,7 +15,7 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Agenda | DevTasks</title>
+    <title>Agenda | Agenda Rocket</title>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 

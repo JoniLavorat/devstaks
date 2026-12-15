@@ -6,9 +6,33 @@
     const error = document.getElementById('storage-error');
     const viewTabs = Array.from(document.querySelectorAll('[data-view]'));
     const search = document.getElementById('search');
-    const monthPicker = document.getElementById('calendar-month');
+    const calendarGrid = document.getElementById('calendar-grid');
+    const calendarMonthLabel = document.getElementById('calendar-month-label');
+    const liveClock = document.getElementById('live-clock');
+    const todayLabel = document.getElementById('today-label');
     let activeView = 'tasks';
     let tasks = [];
+    let visibleMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+    let selectedDate = '';
+
+    function updateClock() {
+        const now = new Date();
+        liveClock.dateTime = now.toISOString();
+        liveClock.textContent = new Intl.DateTimeFormat('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        }).format(now);
+        todayLabel.textContent = new Intl.DateTimeFormat('pt-BR', {
+            weekday: 'long',
+            day: 'numeric',
+            month: 'long'
+        }).format(now);
+    }
+
+    function localDateKey(date) {
+        return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+    }
 
     function readTasks() {
         try {
@@ -64,9 +88,10 @@
         if (activeView === 'favorites') result = result.filter((task) => task.favorite);
         if (activeView === 'agenda') result = result.filter((task) => task.date);
         if (activeView === 'calendar') {
-            const month = monthPicker.value;
-            result = result.filter((task) => month && task.date && task.date.startsWith(month));
+            const month = `${visibleMonth.getFullYear()}-${String(visibleMonth.getMonth() + 1).padStart(2, '0')}`;
+            result = result.filter((task) => task.date && task.date.startsWith(month));
         }
+        if (selectedDate) result = result.filter((task) => task.date === selectedDate);
         if (query) {
             result = result.filter((task) =>
                 [task.description, task.place, task.person, task.details]
@@ -76,7 +101,61 @@
         return sortTasks(result);
     }
 
+    function renderCalendar() {
+        calendarGrid.replaceChildren();
+        calendarMonthLabel.textContent = new Intl.DateTimeFormat('pt-BR', {
+            month: 'long',
+            year: 'numeric'
+        }).format(visibleMonth);
+
+        const year = visibleMonth.getFullYear();
+        const month = visibleMonth.getMonth();
+        const firstWeekday = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = localDateKey(new Date());
+        const tasksByDate = new Set(tasks.filter((task) => task.date).map((task) => task.date));
+
+        for (let cell = 0; cell < firstWeekday + daysInMonth; cell += 1) {
+            if (cell < firstWeekday) {
+                const spacer = document.createElement('span');
+                spacer.className = 'calendar-spacer';
+                spacer.setAttribute('aria-hidden', 'true');
+                calendarGrid.append(spacer);
+                continue;
+            }
+
+            const day = cell - firstWeekday + 1;
+            const date = new Date(year, month, day);
+            const dateKey = localDateKey(date);
+            const hasTasks = tasksByDate.has(dateKey);
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'calendar-day';
+            if (dateKey === today) button.classList.add('is-today');
+            if (dateKey === selectedDate) button.classList.add('is-selected');
+            if (hasTasks) button.classList.add('has-tasks');
+            button.textContent = String(day);
+            button.setAttribute('aria-pressed', String(dateKey === selectedDate));
+            button.setAttribute('aria-label', `${formatDate(dateKey)}${hasTasks ? ', há tarefas' : ''}`);
+            button.addEventListener('click', () => {
+                selectedDate = selectedDate === dateKey ? '' : dateKey;
+                if (selectedDate) {
+                    activeView = 'tasks';
+                    viewTabs.forEach((tab) => {
+                        const selected = tab.dataset.view === 'tasks';
+                        tab.classList.toggle('is-active', selected);
+                        if (selected) tab.setAttribute('aria-current', 'page');
+                        else tab.removeAttribute('aria-current');
+                    });
+                }
+                render();
+            });
+            calendarGrid.append(button);
+        }
+    }
+
     function render() {
+        renderCalendar();
         list.replaceChildren();
         const items = visibleTasks();
         if (!items.length) {
@@ -184,13 +263,13 @@
 
     function setView(view) {
         activeView = view;
+        selectedDate = '';
         viewTabs.forEach((tab) => {
             const selected = tab.dataset.view === view;
             tab.classList.toggle('is-active', selected);
             if (selected) tab.setAttribute('aria-current', 'page');
             else tab.removeAttribute('aria-current');
         });
-        document.getElementById('calendar-picker').hidden = view !== 'calendar';
         render();
     }
 
@@ -224,10 +303,30 @@
     document.getElementById('cancel-form').addEventListener('click', closeForm);
     viewTabs.forEach((tab) => tab.addEventListener('click', () => setView(tab.dataset.view)));
     search.addEventListener('input', render);
-    const now = new Date();
-    monthPicker.value = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
-    monthPicker.addEventListener('change', render);
+    document.getElementById('previous-month').addEventListener('click', () => {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
+        selectedDate = '';
+        render();
+    });
+    document.getElementById('next-month').addEventListener('click', () => {
+        visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() + 1, 1);
+        selectedDate = '';
+        render();
+    });
+    document.getElementById('current-month').addEventListener('click', () => {
+        const now = new Date();
+        visibleMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+        selectedDate = '';
+        render();
+    });
+    document.getElementById('clear-date').addEventListener('click', () => {
+        selectedDate = '';
+        if (activeView === 'tasks') render();
+        else setView('tasks');
+    });
 
     readTasks();
+    updateClock();
+    window.setInterval(updateClock, 1000);
     render();
 })();

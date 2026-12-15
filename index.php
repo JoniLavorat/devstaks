@@ -108,7 +108,7 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DevTasks.</title>
+    <title>Agenda Rocket</title>
 
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -206,7 +206,7 @@ $tarefas = $consulta->fetchAll(PDO::FETCH_ASSOC);
                             Notification.permission === "granted" &&
                             !sessionStorage.getItem(chave)
                         ) {
-                            new Notification("DevTasks 🚀", {
+                            new Notification("Agenda Rocket 🚀", {
                                 body: "Seu compromisso " + descricao + " está próximo!"
                             });
 

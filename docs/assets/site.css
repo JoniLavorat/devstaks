@@ -64,11 +64,15 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 [hidden] { display: none !important; }
 
 .page-shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
-.topbar { display: flex; align-items: center; justify-content: space-between; min-height: 76px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 76px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
 .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; color: #17142a; background: linear-gradient(135deg, var(--accent), var(--accent-two)); border-radius: 12px; }
 .local-note { display: flex; align-items: center; gap: 9px; margin: 0; color: var(--muted); font-size: 13px; }
 .status-dot { width: 8px; height: 8px; background: var(--green); border-radius: 50%; box-shadow: 0 0 12px color-mix(in srgb, var(--green) 65%, transparent); }
+.topbar-clock { display: grid; grid-template-columns: auto auto; align-items: center; column-gap: 9px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.clock-caption { grid-row: span 2; color: var(--accent-two); font-size: 12px; font-weight: 750; text-transform: uppercase; letter-spacing: .1em; }
+.topbar-clock time { color: var(--text); font-family: var(--font-display); font-size: 20px; font-weight: 750; line-height: 1.1; }
+#today-label { font-size: 11px; }
 
 .app { padding: 18px 0 38px; }
 .hero { position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 270px; margin: 0 0 28px; padding: 36px clamp(24px, 5vw, 58px); overflow: hidden; background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 18%, var(--panel)), color-mix(in srgb, var(--accent-two) 13%, var(--panel)) 65%, color-mix(in srgb, var(--pink) 12%, var(--panel))); border: 1px solid var(--line); border-radius: 28px; box-shadow: 0 24px 70px rgba(0,0,0,.18); }
@@ -85,6 +89,27 @@ h1 span { color: var(--accent); }
 .spark { position: absolute; color: var(--pink); font-size: 25px; }
 .spark-one { top: 20px; right: 20px; }
 .spark-two { bottom: 30px; left: 18px; color: var(--accent-two); }
+
+.calendar-panel { width: min(640px, 100%); margin: 0 auto 24px; padding: 22px clamp(18px, 3vw, 30px); background: color-mix(in srgb, var(--panel) 95%, transparent); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 16px 48px rgba(0,0,0,.12); backdrop-filter: blur(14px); }
+.calendar-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.calendar-toolbar .eyebrow { margin-bottom: 4px; }
+.calendar-toolbar h2 { font-size: 25px; }
+.calendar-navigation { display: flex; align-items: center; gap: 8px; }
+.calendar-navigation .icon-button { font-size: 24px; }
+.month-reset { padding: 7px 10px; color: var(--accent-two); background: transparent; border: 0; border-radius: 9px; font-size: 12px; font-weight: 750; }
+.month-reset:hover { background: var(--soft); }
+.calendar-month { margin: 12px 0 8px; color: var(--text); font-size: 14px; font-weight: 750; text-transform: capitalize; }
+.calendar-weekdays, .calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.calendar-weekdays { margin-bottom: 5px; color: var(--muted); font-size: 11px; font-weight: 750; text-align: center; }
+.calendar-day { position: relative; display: grid; min-height: 38px; place-items: center; color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 10px; font-size: 13px; transition: background .18s ease, border-color .18s ease, color .18s ease; }
+.calendar-day:hover { background: var(--soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.calendar-day.is-today { color: var(--accent-two); border-color: var(--accent-two); font-weight: 800; }
+.calendar-day.is-selected { color: #17142a; background: linear-gradient(120deg, var(--accent), var(--accent-two)); border-color: transparent; font-weight: 800; }
+.calendar-day.has-tasks::after { position: absolute; bottom: 3px; width: 4px; height: 4px; content: ""; background: var(--pink); border-radius: 50%; }
+.calendar-day.is-selected.has-tasks::after { background: #17142a; }
+.calendar-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 11px; padding-top: 9px; color: var(--muted); border-top: 1px solid var(--line); font-size: 11px; }
+.calendar-footer > span { display: inline-flex; align-items: center; gap: 7px; }
+.calendar-dot { width: 7px; height: 7px; background: var(--pink); border-radius: 50%; }
 
 .workspace { padding: clamp(20px, 4vw, 38px); background: color-mix(in srgb, var(--panel) 95%, transparent); border: 1px solid var(--line); border-radius: 24px; box-shadow: 0 20px 60px rgba(0,0,0,.14); backdrop-filter: blur(14px); }
 .section-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -158,7 +183,10 @@ h2 { margin: 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.04em; }
 @media (max-width: 540px) {
     .page-shell { width: min(100% - 24px, 1120px); }
     .topbar { min-height: 62px; }
-    .local-note { max-width: 150px; font-size: 11px; }
+    .topbar { flex-wrap: wrap; justify-content: space-between; gap: 8px 14px; padding: 10px 0; }
+    .local-note { display: none; }
+    .topbar-clock { margin-left: auto; }
+    .topbar-clock time { font-size: 17px; }
     .app { padding-top: 10px; }
     .hero { min-height: 230px; padding: 26px 21px; }
     .hero-art { position: absolute; right: -30px; bottom: -34px; opacity: .35; }
@@ -167,6 +195,10 @@ h2 { margin: 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.04em; }
     .section-heading { align-items: flex-start; }
     .section-heading .primary-button { flex: 0 0 auto; padding: 9px 12px; font-size: 13px; }
     .workspace { padding: 18px 14px; border-radius: 18px; }
+    .calendar-panel { padding: 17px 13px; border-radius: 18px; }
+    .calendar-toolbar h2 { font-size: 22px; }
+    .calendar-day { min-height: 36px; border-radius: 8px; }
+    .calendar-weekdays, .calendar-grid { gap: 3px; }
     .tabs { gap: 1px; }
     .tab { padding: 8px 10px; font-size: 13px; }
     .task-card { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 13px 11px; }

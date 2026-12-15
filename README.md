@@ -37,7 +37,7 @@ O projeto foi criado como uma experiência prática de desenvolvimento web, com 
 | Recurso | Descrição |
 | --- | --- |
 | ✅ **Gerenciamento de tarefas** | Criar, consultar, editar, excluir e favoritar tarefas. |
-| 📅 **Calendário mensal** | Visualizar os compromissos distribuídos ao longo do mês e navegar entre datas. |
+| 📅 **Relógio e calendário na tela inicial** | Acompanhar a hora e a data atuais, navegar pelo calendário mensal e selecionar um dia para filtrar tarefas. |
 | 📒 **Agenda** | Consultar compromissos organizados por data e horário. |
 | 🔔 **Lembretes** | Configurar a antecedência dos avisos e receber notificações no navegador enquanto a aplicação está aberta. |
 | 👥 **Pessoas favoritas** | Cadastrar, editar, excluir e reutilizar pessoas nos compromissos. |

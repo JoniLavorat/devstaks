@@ -4,25 +4,30 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11121e">
-    <meta name="description" content="DevTasks: organize tarefas e compromissos em uma agenda digital colorida.">
-    <title>DevTasks — Agenda Rocket</title>
+    <meta name="description" content="Agenda Rocket: organize tarefas e compromissos em uma agenda digital colorida.">
+    <title>Agenda Rocket</title>
     <link rel="stylesheet" href="assets/site.css">
     <script src="assets/site.js" defer></script>
 </head>
 <body>
     <div class="page-shell">
         <header class="topbar">
-            <a class="brand" href="#" aria-label="DevTasks início">
+            <a class="brand" href="#" aria-label="Agenda Rocket início">
                 <span class="brand-mark" aria-hidden="true">✦</span>
-                <span>DevTasks</span>
+                <span>Agenda Rocket</span>
             </a>
+            <div class="topbar-clock" aria-label="Hora e data atuais">
+                <span class="clock-caption">Agora</span>
+                <time id="live-clock">--:--:--</time>
+                <span id="today-label"></span>
+            </div>
             <p class="local-note"><span class="status-dot"></span> Seus dados ficam neste navegador</p>
         </header>
 
         <main class="app">
             <section class="hero" aria-labelledby="page-title">
                 <div class="hero-copy">
-                    <p class="eyebrow">SUA AGENDA DIGITAL</p>
+                    <p class="eyebrow">AGENDA ROCKET · SUA AGENDA DIGITAL</p>
                     <h1 id="page-title">Organize o agora.<br><span>Descomplique depois.</span></h1>
                     <p class="hero-description">Um lugar leve e colorido para acompanhar suas tarefas e compromissos.</p>
                 </div>
@@ -32,6 +37,29 @@
                     <span class="rocket">🚀</span>
                     <span class="spark spark-one">✦</span>
                     <span class="spark spark-two">✧</span>
+                </div>
+            </section>
+
+            <section class="calendar-panel" aria-labelledby="calendar-title">
+                <div class="calendar-toolbar">
+                    <div>
+                        <p class="eyebrow">SEUS COMPROMISSOS</p>
+                        <h2 id="calendar-title">Calendário</h2>
+                    </div>
+                    <div class="calendar-navigation">
+                        <button class="icon-button" id="previous-month" type="button" aria-label="Mês anterior">‹</button>
+                        <button class="month-reset" id="current-month" type="button">Este mês</button>
+                        <button class="icon-button" id="next-month" type="button" aria-label="Próximo mês">›</button>
+                    </div>
+                </div>
+                <p class="calendar-month" id="calendar-month-label" aria-live="polite"></p>
+                <div class="calendar-weekdays" aria-hidden="true">
+                    <span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span>
+                </div>
+                <div class="calendar-grid" id="calendar-grid" role="group" aria-label="Dias do mês"></div>
+                <div class="calendar-footer">
+                    <span><i class="calendar-dot" aria-hidden="true"></i> Dia com tarefas</span>
+                    <button class="month-reset" id="clear-date" type="button">Ver todas as tarefas</button>
                 </div>
             </section>
 
@@ -54,7 +82,7 @@
                         <button class="tab is-active" type="button" data-view="tasks" aria-current="page">Todas</button>
                         <button class="tab" type="button" data-view="agenda">Agenda</button>
                         <button class="tab" type="button" data-view="favorites">Favoritas</button>
-                        <button class="tab" type="button" data-view="calendar">Por data</button>
+                        <button class="tab" type="button" data-view="calendar">Este mês</button>
                     </nav>
                     <label class="search-box">
                         <span class="sr-only">Buscar tarefas</span>
@@ -100,11 +128,6 @@
                             <button class="primary-button" type="submit">Salvar tarefa</button>
                         </div>
                     </form>
-                </div>
-
-                <div id="calendar-picker" class="calendar-picker" hidden>
-                    <label for="calendar-month">Escolha um mês</label>
-                    <input id="calendar-month" type="month">
                 </div>
 
                 <div id="task-list" class="task-list" aria-live="polite"></div>
