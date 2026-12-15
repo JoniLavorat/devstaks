@@ -37,7 +37,8 @@ O projeto foi criado como uma experiência prática de desenvolvimento web, com 
 | Recurso | Descrição |
 | --- | --- |
 | ✅ **Gerenciamento de tarefas** | Criar, consultar, editar, excluir e favoritar tarefas. |
-| 📅 **Relógio e calendário na tela inicial** | Acompanhar a hora e a data atuais, navegar pelo calendário mensal e selecionar um dia para filtrar tarefas. |
+| 📅 **Relógio e calendário sob demanda** | Acompanhar a hora e data; abrir o calendário ao clicar e selecionar um dia para filtrar tarefas. |
+| 🗂️ **Cadastro em drawer** | Abrir o formulário de nova tarefa em um painel lateral à esquerda. |
 | 📒 **Agenda** | Consultar compromissos organizados por data e horário. |
 | 🔔 **Lembretes** | Configurar a antecedência dos avisos e receber notificações no navegador enquanto a aplicação está aberta. |
 | 👥 **Pessoas favoritas** | Cadastrar, editar, excluir e reutilizar pessoas nos compromissos. |
@@ -46,7 +47,7 @@ O projeto foi criado como uma experiência prática de desenvolvimento web, com 
 | 🪟 **Drawer de cadastro** | Abrir o formulário em um painel lateral, sem sair da tela principal. |
 | 🎨 **Interface adaptável** | Tema claro ou escuro conforme a preferência do dispositivo, com elementos visuais animados. |
 | 💬 **Mensagens de feedback** | Exibir avisos visuais para ações realizadas no sistema. |
-| 🌐 **Demonstração no GitHub Pages** | Versão estática com tarefas guardadas localmente no navegador, sem conexão com PHP ou SQLite. |
+| 🌐 **Demonstração no GitHub Pages** | Versão estática com tarefas guardadas localmente no navegador, sem conexão com PHP ou SQLite; inclui links sociais no rodapé. |
 
 > **Observação sobre os lembretes:** as notificações são verificadas enquanto a aplicação está aberta no navegador. A exibição de notificações do sistema depende da permissão concedida pelo usuário.
 

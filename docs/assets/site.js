@@ -1,19 +1,22 @@
 (() => {
     const STORAGE_KEY = 'devtasks-pages-tasks-v1';
     const list = document.getElementById('task-list');
-    const formWrap = document.getElementById('task-form-wrap');
+    const drawerOverlay = document.getElementById('drawer-overlay');
     const form = document.getElementById('task-form');
     const error = document.getElementById('storage-error');
     const viewTabs = Array.from(document.querySelectorAll('[data-view]'));
     const search = document.getElementById('search');
     const calendarGrid = document.getElementById('calendar-grid');
     const calendarMonthLabel = document.getElementById('calendar-month-label');
+    const calendarPanel = document.getElementById('calendar-panel');
+    const calendarToggle = document.getElementById('toggle-calendar');
     const liveClock = document.getElementById('live-clock');
     const todayLabel = document.getElementById('today-label');
     let activeView = 'tasks';
     let tasks = [];
     let visibleMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedDate = '';
+    let returnFocus = null;
 
     function updateClock() {
         const now = new Date();
@@ -87,10 +90,6 @@
         let result = tasks;
         if (activeView === 'favorites') result = result.filter((task) => task.favorite);
         if (activeView === 'agenda') result = result.filter((task) => task.date);
-        if (activeView === 'calendar') {
-            const month = `${visibleMonth.getFullYear()}-${String(visibleMonth.getMonth() + 1).padStart(2, '0')}`;
-            result = result.filter((task) => task.date && task.date.startsWith(month));
-        }
         if (selectedDate) result = result.filter((task) => task.date === selectedDate);
         if (query) {
             result = result.filter((task) =>
@@ -239,12 +238,21 @@
         document.getElementById('form-title').textContent = 'Adicionar tarefa';
     }
 
-    function closeForm() {
-        formWrap.hidden = true;
+    function closeForm(restoreFocus = true) {
+        drawerOverlay.classList.remove('is-open');
+        drawerOverlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('drawer-open');
+        window.setTimeout(() => {
+            if (!drawerOverlay.classList.contains('is-open')) {
+                drawerOverlay.hidden = true;
+            }
+        }, 300);
         resetForm();
+        if (restoreFocus && returnFocus?.isConnected) returnFocus.focus();
     }
 
     function openForm(task = null) {
+        returnFocus = document.activeElement;
         resetForm();
         if (task) {
             document.getElementById('task-id').value = task.id;
@@ -256,14 +264,19 @@
             document.getElementById('task-details').value = task.details || '';
             document.getElementById('form-title').textContent = 'Editar tarefa';
         }
-        formWrap.hidden = false;
-        document.getElementById('task-description').focus();
-        formWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        drawerOverlay.hidden = false;
+        drawerOverlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('drawer-open');
+        void drawerOverlay.offsetWidth;
+        drawerOverlay.classList.add('is-open');
+        document.getElementById('task-description').focus({ preventScroll: true });
     }
 
     function setView(view) {
         activeView = view;
         selectedDate = '';
+        calendarPanel.hidden = true;
+        calendarToggle.setAttribute('aria-expanded', 'false');
         viewTabs.forEach((tab) => {
             const selected = tab.dataset.view === view;
             tab.classList.toggle('is-active', selected);
@@ -293,7 +306,7 @@
             ? tasks.map((item) => item.id === id ? task : item)
             : [...tasks, task];
         if (saveTasks()) {
-            closeForm();
+            closeForm(false);
             render();
         }
     });
@@ -301,7 +314,37 @@
     document.getElementById('new-task').addEventListener('click', () => openForm());
     document.getElementById('close-form').addEventListener('click', closeForm);
     document.getElementById('cancel-form').addEventListener('click', closeForm);
+    drawerOverlay.addEventListener('click', (event) => {
+        if (event.target === drawerOverlay) closeForm();
+    });
+    document.addEventListener('keydown', (event) => {
+        if (drawerOverlay.hidden) return;
+        if (event.key === 'Escape') {
+            closeForm();
+            return;
+        }
+        if (event.key === 'Tab') {
+            const focusable = Array.from(drawerOverlay.querySelectorAll(
+                'button:not([disabled]), input:not([disabled]), textarea:not([disabled])'
+            ));
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (event.shiftKey && document.activeElement === first) {
+                event.preventDefault();
+                last.focus();
+            } else if (!event.shiftKey && document.activeElement === last) {
+                event.preventDefault();
+                first.focus();
+            }
+        }
+    });
     viewTabs.forEach((tab) => tab.addEventListener('click', () => setView(tab.dataset.view)));
+    calendarToggle.addEventListener('click', () => {
+        const opening = calendarPanel.hidden;
+        calendarPanel.hidden = !opening;
+        calendarToggle.setAttribute('aria-expanded', String(opening));
+        if (opening) calendarPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
     search.addEventListener('input', render);
     document.getElementById('previous-month').addEventListener('click', () => {
         visibleMonth = new Date(visibleMonth.getFullYear(), visibleMonth.getMonth() - 1, 1);
