@@ -12,11 +12,22 @@
     const calendarToggle = document.getElementById('toggle-calendar');
     const liveClock = document.getElementById('live-clock');
     const todayLabel = document.getElementById('today-label');
+    const soundToggle = document.getElementById('sound-toggle');
+    const SOUND_KEY = 'agenda-rocket-reminders-sound';
+    const ALERT_GRACE_MS = 5 * 60 * 1000;
     let activeView = 'tasks';
     let tasks = [];
     let visibleMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
     let selectedDate = '';
     let returnFocus = null;
+    let soundEnabled = false;
+    try {
+        soundEnabled = localStorage.getItem(SOUND_KEY) === 'true';
+    } catch (storageError) {
+        console.warn('Não foi possível carregar a preferência de som.', storageError);
+    }
+    let audioContext = null;
+    const handledAlerts = new Set();
 
     function updateClock() {
         const now = new Date();
@@ -31,6 +42,113 @@
             day: 'numeric',
             month: 'long'
         }).format(now);
+    }
+
+    function updateSoundToggle() {
+        soundToggle.setAttribute('aria-pressed', String(soundEnabled));
+        const label = soundEnabled ? 'Desativar som dos lembretes' : 'Ativar som dos lembretes';
+        soundToggle.setAttribute('aria-label', label);
+        soundToggle.title = label;
+    }
+
+    async function playBell() {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) {
+            console.warn('Este navegador não oferece suporte à reprodução de áudio.');
+            return;
+        }
+
+        try {
+            if (!audioContext || audioContext.state === 'closed') {
+                audioContext = new AudioContextClass();
+            }
+            if (audioContext.state === 'suspended') await audioContext.resume();
+
+            const start = audioContext.currentTime;
+            [1046.5, 1318.5, 1568].forEach((frequency, index) => {
+                const oscillator = audioContext.createOscillator();
+                const gain = audioContext.createGain();
+                const noteStart = start + index * 0.025;
+                const noteEnd = noteStart + 0.75 - index * 0.12;
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(frequency, noteStart);
+                gain.gain.setValueAtTime(0.0001, noteStart);
+                gain.gain.exponentialRampToValueAtTime(0.12 - index * 0.035, noteStart + 0.015);
+                gain.gain.exponentialRampToValueAtTime(0.0001, noteEnd);
+                oscillator.connect(gain);
+                gain.connect(audioContext.destination);
+                oscillator.start(noteStart);
+                oscillator.stop(noteEnd + 0.02);
+            });
+        } catch (audioError) {
+            console.warn('Não foi possível reproduzir o som do lembrete.', audioError);
+        }
+    }
+
+    function unlockBellAudio() {
+        if (!soundEnabled || audioContext) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        try {
+            audioContext = new AudioContextClass();
+            if (audioContext.state === 'suspended') {
+                void audioContext.resume().catch((audioError) => {
+                    console.warn('Não foi possível ativar o áudio dos lembretes.', audioError);
+                });
+            }
+        } catch (audioError) {
+            console.warn('Não foi possível ativar o áudio dos lembretes.', audioError);
+        }
+    }
+
+    function notifyTask(task, eventName) {
+        if (!('Notification' in window) || Notification.permission !== 'granted') return;
+        try {
+            new Notification('Agenda Rocket 🚀', {
+                body: eventName === 'reminder'
+                    ? `Lembrete: ${task.description}`
+                    : `Está na hora: ${task.description}`
+            });
+        } catch (notificationError) {
+            console.warn('Não foi possível exibir a notificação do lembrete.', notificationError);
+        }
+    }
+
+    function checkTaskAlerts() {
+        const now = Date.now();
+        tasks.forEach((task) => {
+            if (task.done || !task.date || !task.time) return;
+            const dueAt = new Date(`${task.date}T${task.time}:00`).getTime();
+            if (Number.isNaN(dueAt)) return;
+
+            const events = [];
+            const reminderMinutes = Number(task.reminder ?? 30);
+            if (reminderMinutes > 0) {
+                events.push(['reminder', dueAt - reminderMinutes * 60 * 1000]);
+            }
+            events.push(['due', dueAt]);
+
+            events.forEach(([eventName, eventAt]) => {
+                const alertKey = `${task.id}:${task.date}:${task.time}:${eventName}`;
+                if (handledAlerts.has(alertKey) || now < eventAt || now - eventAt > ALERT_GRACE_MS) return;
+                try {
+                    if (localStorage.getItem(`agenda-rocket-alert:${alertKey}`) === '1') {
+                        handledAlerts.add(alertKey);
+                        return;
+                    }
+                } catch (storageError) {
+                    console.warn('Não foi possível consultar os alertas já enviados.', storageError);
+                }
+                handledAlerts.add(alertKey);
+                try {
+                    localStorage.setItem(`agenda-rocket-alert:${alertKey}`, '1');
+                } catch (storageError) {
+                    console.warn('Não foi possível salvar o estado do alerta.', storageError);
+                }
+                if (soundEnabled) void playBell();
+                notifyTask(task, eventName);
+            });
+        });
     }
 
     function localDateKey(date) {
@@ -259,6 +377,7 @@
             document.getElementById('task-description').value = task.description;
             document.getElementById('task-date').value = task.date || '';
             document.getElementById('task-time').value = task.time || '';
+            document.getElementById('task-reminder').value = String(task.reminder ?? 30);
             document.getElementById('task-place').value = task.place || '';
             document.getElementById('task-person').value = task.person || '';
             document.getElementById('task-details').value = task.details || '';
@@ -295,6 +414,7 @@
             description: document.getElementById('task-description').value.trim(),
             date: document.getElementById('task-date').value,
             time: document.getElementById('task-time').value,
+            reminder: Number(document.getElementById('task-reminder').value),
             place: document.getElementById('task-place').value.trim(),
             person: document.getElementById('task-person').value.trim(),
             details: document.getElementById('task-details').value.trim(),
@@ -367,9 +487,28 @@
         if (activeView === 'tasks') render();
         else setView('tasks');
     });
+    soundToggle.addEventListener('click', () => {
+        soundEnabled = !soundEnabled;
+        try {
+            localStorage.setItem(SOUND_KEY, String(soundEnabled));
+        } catch (storageError) {
+            console.warn('Não foi possível salvar a preferência de som.', storageError);
+        }
+        updateSoundToggle();
+        if (soundEnabled) {
+            void playBell();
+        } else if (audioContext?.state === 'running') {
+            void audioContext.suspend();
+        }
+    });
+    document.addEventListener('pointerdown', unlockBellAudio, { once: true });
+    document.addEventListener('keydown', unlockBellAudio, { once: true });
 
     readTasks();
     updateClock();
+    updateSoundToggle();
+    checkTaskAlerts();
     window.setInterval(updateClock, 1000);
+    window.setInterval(checkTaskAlerts, 1000);
     render();
 })();

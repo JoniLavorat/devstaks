@@ -6,8 +6,8 @@
     <meta name="theme-color" content="#11121e">
     <meta name="description" content="Agenda Rocket: organize tarefas e compromissos em uma agenda digital colorida.">
     <title>Agenda Rocket</title>
-    <link rel="stylesheet" href="assets/site.css?v=agenda-rocket-v5">
-    <script src="assets/site.js?v=agenda-rocket-v5" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=agenda-rocket-v6">
+    <script src="assets/site.js?v=agenda-rocket-v6" defer></script>
 </head>
 <body>
     <div class="page-shell">
@@ -17,9 +17,15 @@
                 <span>Agenda Rocket</span>
             </a>
             <div class="topbar-clock" aria-label="Hora e data atuais">
-                <span class="clock-caption">Agora</span>
-                <time id="live-clock">--:--:--</time>
-                <span id="today-label"></span>
+                <div class="clock-readout">
+                    <span class="clock-caption">Agora</span>
+                    <time id="live-clock">--:--:--</time>
+                    <span id="today-label"></span>
+                </div>
+                <button class="sound-toggle" id="sound-toggle" type="button" aria-label="Ativar som dos lembretes" aria-pressed="false" title="Ativar som dos lembretes">
+                    <svg class="sound-icon sound-icon-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4Zm-2.5-9v2.1a7 7 0 0 1 0 13.8V21a9 9 0 0 0 0-18Z"/></svg>
+                    <svg class="sound-icon sound-icon-off" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13.6 3 2.4 2.4 1.4-1.4-2.4-2.4 2.4-2.4L19 6.8l-2.4 2.4-2.4-2.4-1.4 1.4 2.4 2.4-2.4 2.4 1.4 1.4 2.4-2.4Z"/></svg>
+                </button>
             </div>
             <p class="local-note"><span class="status-dot"></span> Seus dados ficam neste navegador</p>
         </header>
@@ -132,6 +138,15 @@
                         </label>
                         <label class="field">Horário
                             <input id="task-time" name="time" type="time">
+                        </label>
+                        <label class="field">Lembrete
+                            <select id="task-reminder" name="reminder">
+                                <option value="0">Sem lembrete</option>
+                                <option value="10">10 minutos antes</option>
+                                <option value="30" selected>30 minutos antes</option>
+                                <option value="60">1 hora antes</option>
+                                <option value="1440">1 dia antes</option>
+                            </select>
                         </label>
                         <label class="field">Local
                             <input id="task-place" name="place" type="text" maxlength="80" placeholder="Opcional">

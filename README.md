@@ -40,7 +40,7 @@ O projeto foi criado como uma experiência prática de desenvolvimento web, com 
 | 📅 **Relógio e calendário sob demanda** | Acompanhar a hora e data; abrir o calendário ao clicar e selecionar um dia para filtrar tarefas. |
 | 🗂️ **Cadastro em drawer** | Abrir o formulário de nova tarefa em um painel lateral à esquerda. |
 | 📒 **Agenda** | Consultar compromissos organizados por data e horário. |
-| 🔔 **Lembretes** | Configurar a antecedência dos avisos e receber notificações no navegador enquanto a aplicação está aberta. |
+| 🔔 **Lembretes com som** | Definir a antecedência por tarefa e ativar ou silenciar o sino ao lado do relógio; os avisos tocam no horário escolhido e na hora do compromisso enquanto a página está aberta. |
 | 👥 **Pessoas favoritas** | Cadastrar, editar, excluir e reutilizar pessoas nos compromissos. |
 | 📍 **Locais favoritos** | Manter locais cadastrados para selecionar ao criar um compromisso. |
 | 📝 **Detalhes do compromisso** | Registrar informações adicionais sobre cada atividade. |
@@ -49,7 +49,7 @@ O projeto foi criado como uma experiência prática de desenvolvimento web, com 
 | 💬 **Mensagens de feedback** | Exibir avisos visuais para ações realizadas no sistema. |
 | 🌐 **Demonstração no GitHub Pages** | Versão estática com tarefas guardadas localmente no navegador, sem conexão com PHP ou SQLite; inclui links sociais no rodapé. |
 
-> **Observação sobre os lembretes:** as notificações são verificadas enquanto a aplicação está aberta no navegador. A exibição de notificações do sistema depende da permissão concedida pelo usuário.
+> **Observação sobre os lembretes:** os horários são verificados enquanto a página está aberta. Ative o sino pelo ícone junto ao relógio para ouvir os avisos; notificações do sistema dependem da permissão concedida pelo navegador.
 
 ## 🛠️ Tecnologias
 
