@@ -105,6 +105,8 @@ O projeto utiliza SQLite. Na primeira execução, a conexão definida em `config
 
 A versão estática publicada pelo GitHub Pages permite criar, editar, concluir, favoritar e excluir tarefas. Ela guarda os dados somente no armazenamento local do navegador; não há sincronização entre dispositivos nem conexão com o SQLite da versão PHP.
 
+**Acesse a demonstração:** [jonilavorat.github.io/devstaks](https://jonilavorat.github.io/devstaks/)
+
 Selecione **GitHub Actions** como fonte de publicação do Pages nas configurações do repositório. O workflow `.github/workflows/pages.yml` publica automaticamente o conteúdo de `docs/` quando essa pasta é alterada.
 
 ## 🗂️ Estrutura do projeto
