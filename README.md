@@ -10,7 +10,7 @@ Aplicação web para organizar tarefas e compromissos.
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
 </p>
 
-## Funcionalidades
+## 📋 Funcionalidades
 
 - Criar, editar, excluir e favoritar tarefas
 - Definir data, horário, local, pessoas, descrição e lembrete
@@ -19,7 +19,7 @@ Aplicação web para organizar tarefas e compromissos.
 - Cadastrar locais e pessoas favoritas
 - Receber lembretes enquanto a página estiver aberta
 
-## Tecnologias
+## 💻 Tecnologias
 
 - PHP 8
 - PDO
@@ -66,7 +66,7 @@ http://127.0.0.1:8080
 
 O arquivo `devtasks.sqlite` é criado automaticamente em `config/database.php` quando o projeto inicia.
 
-## Banco de dados
+## 🗄️ Banco de dados
 
 A aplicação usa SQLite. As tabelas necessárias são criadas automaticamente na primeira execução:
 
@@ -74,6 +74,6 @@ A aplicação usa SQLite. As tabelas necessárias são criadas automaticamente n
 - `locais_favoritos`
 - `pessoas_favoritas`
 
-## Autor
+## 👤 Autor
 
 [@jonelavorat](https://github.com/jonelavorat)
