@@ -106,6 +106,8 @@ O projeto utiliza SQLite. Na primeira execução, a conexão definida em `config
 
 A versão estática publicada pelo GitHub Pages permite criar, editar, concluir, favoritar e excluir tarefas. Ela guarda os dados somente no armazenamento local do navegador; não há sincronização entre dispositivos nem conexão com o SQLite da versão PHP.
 
+A página também apresenta o **Rocky**, assistente planejado para a Agenda Rocket. No GitHub Pages ele aparece como prévia visual; a conversa com inteligência artificial depende da aplicação PHP local integrada ao Ollama e não é executada pelo Pages.
+
 **Acesse a demonstração:** [jonilavorat.github.io/devstaks](https://jonilavorat.github.io/devstaks/)
 
 Selecione **GitHub Actions** como fonte de publicação do Pages nas configurações do repositório. O workflow `.github/workflows/pages.yml` publica automaticamente o conteúdo de `docs/` quando essa pasta é alterada.
