@@ -232,3 +232,60 @@ h2 { margin: 0; font-size: clamp(25px, 4vw, 34px); letter-spacing: -.04em; }
     .task-drawer #task-form { grid-template-columns: 1fr; }
     .task-drawer .field-wide { grid-column: auto; }
 }
+
+
+/* Rocky — apresentação estática para a demonstração do GitHub Pages */
+.rocky-preview {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    margin: 0 0 24px;
+    padding: clamp(22px, 4vw, 34px);
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 8% 50%, color-mix(in srgb, var(--accent-two) 20%, transparent), transparent 35%),
+        color-mix(in srgb, var(--panel) 94%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent-two) 38%, var(--line));
+    border-radius: 24px;
+    box-shadow: 0 16px 48px rgba(0,0,0,.12);
+}
+.rocky-avatar {
+    display: grid;
+    width: 96px;
+    height: 96px;
+    place-items: center;
+    background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 24%, var(--panel-raised)), color-mix(in srgb, var(--accent-two) 22%, var(--panel)));
+    border: 1px solid color-mix(in srgb, var(--accent-two) 42%, var(--line));
+    border-radius: 28px;
+    font-size: 54px;
+    box-shadow: 0 12px 32px color-mix(in srgb, var(--accent-two) 14%, transparent);
+}
+.rocky-copy { min-width: 0; }
+.rocky-copy .eyebrow { margin-bottom: 5px; }
+.rocky-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.rocky-title-row h2 { font-size: clamp(24px, 3vw, 31px); }
+.rocky-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px;
+    color: var(--green);
+    background: color-mix(in srgb, var(--green) 10%, transparent);
+    border: 1px solid color-mix(in srgb, var(--green) 32%, transparent);
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 750;
+}
+.rocky-status span { width: 7px; height: 7px; background: var(--green); border-radius: 50%; }
+.rocky-copy > p:not(.eyebrow):not(.rocky-disclaimer) { max-width: 660px; margin: 9px 0 14px; color: var(--muted); }
+.rocky-chat-preview { display: grid; gap: 8px; max-width: 680px; }
+.rocky-message-user, .rocky-message-bot { display: block; width: fit-content; max-width: 100%; padding: 10px 13px; border-radius: 13px; font-size: 13px; }
+.rocky-message-user { justify-self: end; color: var(--text); background: var(--soft); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+.rocky-message-bot { color: var(--text); background: var(--bg); border: 1px solid var(--line); }
+.rocky-message-bot strong { display: block; margin-bottom: 2px; color: var(--accent-two); font-size: 11px; letter-spacing: .04em; }
+.rocky-disclaimer { margin: 12px 0 0; color: var(--muted); font-size: 11px; line-height: 1.5; }
+@media (max-width: 600px) {
+    .rocky-preview { grid-template-columns: 1fr; gap: 15px; padding: 21px; }
+    .rocky-avatar { width: 72px; height: 72px; border-radius: 22px; font-size: 42px; }
+}
