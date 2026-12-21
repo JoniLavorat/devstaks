@@ -135,6 +135,25 @@
                 </nav>
             </footer>
         </main>
+        <button class="rocky-launcher" id="rocky-launcher" type="button" aria-label="Abrir conversa com Rocky" aria-expanded="false" aria-controls="rocky-chat">
+            <span aria-hidden="true">👽</span><span class="rocky-launcher-label">Falar com Rocky</span>
+        </button>
+        <section class="rocky-chat-window" id="rocky-chat" role="dialog" aria-modal="false" aria-labelledby="rocky-chat-title" hidden>
+            <header class="rocky-chat-header">
+                <div class="rocky-chat-avatar" aria-hidden="true">👽</div>
+                <div class="rocky-chat-heading"><strong id="rocky-chat-title">Rocky</strong><span>Assistente da Agenda Rocket · demonstração</span></div>
+                <button class="rocky-chat-close" id="rocky-chat-close" type="button" aria-label="Fechar conversa">×</button>
+            </header>
+            <div class="rocky-chat-messages" id="rocky-chat-messages" aria-live="polite">
+                <div class="rocky-bubble rocky-bot"><strong>Rocky</strong> Olá! 👽 Sou o Rocky. Posso mostrar como vou ajudar a organizar sua agenda. Experimente perguntar sobre suas tarefas.</div>
+            </div>
+            <form class="rocky-chat-form" id="rocky-chat-form">
+                <label class="sr-only" for="rocky-chat-input">Digite sua mensagem para Rocky</label>
+                <input id="rocky-chat-input" type="text" maxlength="240" placeholder="Escreva uma mensagem..." autocomplete="off" required>
+                <button type="submit" aria-label="Enviar mensagem">➤</button>
+            </form>
+            <p class="rocky-chat-note">Prévia interativa: respostas demonstrativas, sem conexão com IA ou alteração de tarefas.</p>
+        </section>
         <div class="drawer-overlay" id="drawer-overlay" aria-hidden="true" hidden>
             <aside class="task-drawer" id="task-drawer" role="dialog" aria-modal="true" aria-labelledby="form-title" tabindex="-1">
                 <div class="form-card">
