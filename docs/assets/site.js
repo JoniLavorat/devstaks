@@ -504,6 +504,73 @@
     document.addEventListener('pointerdown', unlockBellAudio, { once: true });
     document.addEventListener('keydown', unlockBellAudio, { once: true });
 
+    // Rocky: chat demonstrativo para GitHub Pages (sem backend de IA)
+    const rockyLauncher = document.getElementById('rocky-launcher');
+    const rockyChat = document.getElementById('rocky-chat');
+    const rockyClose = document.getElementById('rocky-chat-close');
+    const rockyChatForm = document.getElementById('rocky-chat-form');
+    const rockyChatInput = document.getElementById('rocky-chat-input');
+    const rockyMessages = document.getElementById('rocky-chat-messages');
+
+    function addRockyMessage(message, sender) {
+        const bubble = document.createElement('div');
+        bubble.className = 'rocky-bubble ' + (sender === 'user' ? 'rocky-user' : 'rocky-bot');
+        if (sender !== 'user') {
+            const name = document.createElement('strong');
+            name.textContent = 'Rocky';
+            bubble.appendChild(name);
+        }
+        const content = document.createElement('span');
+        content.textContent = message;
+        bubble.appendChild(content);
+        rockyMessages.appendChild(bubble);
+        rockyMessages.scrollTop = rockyMessages.scrollHeight;
+    }
+
+    function rockyDemoReply(message) {
+        const normalized = message.toLocaleLowerCase('pt-BR');
+        if (/olá|ola|oi|bom dia|boa tarde|boa noite/.test(normalized)) {
+            return 'Olá! Que bom ter você por aqui. 🚀 Posso ajudar a visualizar como a Agenda Rocket organiza seus compromissos.';
+        }
+        if (/amanhã|amanha|hoje|agenda|tarefas|compromissos/.test(normalized)) {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            const wantsTomorrow = /amanhã|amanha/.test(normalized);
+            const target = wantsTomorrow ? tomorrow : today;
+            const dateKey = [target.getFullYear(), String(target.getMonth() + 1).padStart(2, '0'), String(target.getDate()).padStart(2, '0')].join('-');
+            const matches = tasks.filter((task) => task.date === dateKey && !task.done);
+            const label = wantsTomorrow ? 'amanhã' : 'hoje';
+            if (!matches.length) return 'Pela demonstração desta agenda, não há tarefas pendentes para ' + label + '. Você pode cadastrar uma nova tarefa pelo botão “Nova tarefa”.';
+            return 'Encontrei ' + matches.length + ' compromisso(s) para ' + label + ': ' + matches.map((task) => task.description + (task.time ? ' às ' + task.time : '')).join('; ') + '.';
+        }
+        if (/adicionar|criar|cadastrar/.test(normalized)) {
+            return 'Para cadastrar um compromisso nesta demonstração, use o botão “Nova tarefa”. Na versão completa, a ideia é permitir esse fluxo também por conversa.';
+        }
+        if (/alterar|mudar|remarcar|editar/.test(normalized)) {
+            return 'Na versão completa, vou ajudar a remarcar compromissos por linguagem natural e pedir sua confirmação antes de salvar. Nesta prévia, use “Editar” no cartão da tarefa.';
+        }
+        return 'Entendi! Esta é uma prévia do Rocky no GitHub Pages. Na versão completa, estarei conectado à inteligência artificial para consultar e organizar sua agenda por conversa. Experimente perguntar: “O que tenho na minha agenda hoje?”';
+    }
+
+    function setRockyOpen(open) {
+        rockyChat.hidden = !open;
+        rockyLauncher.setAttribute('aria-expanded', String(open));
+        if (open) rockyChatInput.focus();
+        else rockyLauncher.focus();
+    }
+
+    rockyLauncher.addEventListener('click', () => setRockyOpen(rockyChat.hidden));
+    rockyClose.addEventListener('click', () => setRockyOpen(false));
+    rockyChatForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const message = rockyChatInput.value.trim();
+        if (!message) return;
+        addRockyMessage(message, 'user');
+        rockyChatInput.value = '';
+        addRockyMessage(rockyDemoReply(message), 'bot');
+    });
+
     readTasks();
     updateClock();
     updateSoundToggle();
